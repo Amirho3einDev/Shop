@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace KShop.Infrastructure.Migrations
+namespace KShop.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(ShopDbContext))]
     [Migration("20261202153103_InitialProject")]
