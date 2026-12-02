@@ -9,6 +9,8 @@ public class Order : BaseEntity
 	public decimal TotalAmount { get; set; }
 
 	public Customer? Customer { get; set; }
+	public List<OrderItem> Items { get; set; } = [];
+
 }
 
 public enum OrderStatus
