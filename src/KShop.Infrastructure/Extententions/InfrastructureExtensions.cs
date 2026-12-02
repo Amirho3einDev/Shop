@@ -11,6 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
+using Serilog.Debugging;
 using Serilog.Events;
 using Serilog.Sinks.MSSqlServer;
 using System.Text;
@@ -23,7 +24,7 @@ public static class InfrastructureExtensions
 	{
 		var connectionString = configuration.GetConnectionString("DefaultConnection");
 
-		builder.Services.AddDbContext<ShopDbContext>(opt => opt.UseSqlServer(connectionString));
+		
 		 
 		var sinkOptions = new MSSqlServerSinkOptions
 		{
@@ -31,22 +32,24 @@ public static class InfrastructureExtensions
 			SchemaName = "dbo",
 			AutoCreateSqlTable = true,
 			BatchPostingLimit = 1,
-			BatchPeriod = TimeSpan.Zero
+			BatchPeriod = TimeSpan.FromSeconds(5)
 		};
 
 		var columnOptions = new ColumnOptions();
 
 		Log.Logger = new LoggerConfiguration()
-			.MinimumLevel.Information()
-			.MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
+			.MinimumLevel.Information() 
 			.WriteTo.MSSqlServer(
 				connectionString: connectionString,
 				sinkOptions: sinkOptions,
 				columnOptions: columnOptions)
+			.WriteTo.Console()
 			.CreateLogger();
-
+	 
 		builder.Host.UseSerilog();
-		 
+
+		builder.Services.AddDbContext<ShopDbContext>(opt => opt.UseSqlServer(connectionString));
+
 		builder.Services.AddScoped<IUserRepository, UserRepository>();
 		builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 
