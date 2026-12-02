@@ -1,5 +1,5 @@
 ﻿using MediatR;
-namespace MySampleProj.Application.Core.Behavoirs;
+namespace KShop.Application.Core.Behavoirs;
 
 public class LoggingBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> where TRequest : IRequest<TResponse>
 {

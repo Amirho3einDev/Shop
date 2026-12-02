@@ -1,9 +1,9 @@
 ﻿using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using MySampleProj.Application.Core.Behavoirs;
+using KShop.Application.Core.Behavoirs;
 
-namespace MySampleProj.Application.Core.Extentions;
+namespace KShop.Application.Core.Extentions;
 
 public static class ApplicationExtensions
 {

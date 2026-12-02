@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 using MediatR;
-namespace MySampleProj.Application.Core.Behavoirs;
+namespace KShop.Application.Core.Behavoirs;
 
 public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>	 where TRequest : IRequest<TResponse>
 {
