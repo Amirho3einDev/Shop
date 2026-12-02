@@ -1,3 +1,4 @@
+using KShop.Application.Core.Extentions;
 using KShop.Infrastructure.Extententions;
  
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +10,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddApplication(builder.Configuration);
 
 
 var app = builder.Build();
