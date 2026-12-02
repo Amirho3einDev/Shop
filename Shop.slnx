@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KShop.Application/KShop.Application.csproj" />
+    <Project Path="src/KShop.Domain/KShop.Domain.csproj" />
+    <Project Path="src/KShop.Infrastructure/KShop.Infrastructure.csproj" />
+    <Project Path="src/Shop.API/Shop.API.csproj" />
+  </Folder>
+</Solution>
