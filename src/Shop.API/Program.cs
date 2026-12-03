@@ -39,4 +39,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+await app.AddInfrastructure(builder.Configuration);
+
 app.Run();
