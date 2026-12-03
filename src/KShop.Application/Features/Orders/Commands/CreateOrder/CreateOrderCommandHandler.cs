@@ -33,7 +33,7 @@ public sealed class CreateOrderCommandHandler : IRequestHandler<CreateOrderComma
 
 		var items = new List<OrderItem>();
 
-		if (request.Items.Any(z => products.Select(x => x.Id).Contains(z.ProductId)))
+		if (request.Items.Any(z => !products.Select(x => x.Id).Contains(z.ProductId)))
 			throw new ValidationException("کالا یافت نشد!");
 
 		foreach (var grouped in request.Items.GroupBy(i => i.ProductId))
@@ -41,7 +41,7 @@ public sealed class CreateOrderCommandHandler : IRequestHandler<CreateOrderComma
 			var product = products.First(x => x.Id == grouped.Key);
 			var quantity = grouped.Sum(i => i.Quantity);
 
-			items.Add(new OrderItem() { Id = product.Id, Quantity = quantity, UnitPrice = product.Price, LineTotal = quantity * product.Price });
+			items.Add(new OrderItem() { ProductId = product.Id, Quantity = quantity, UnitPrice = product.Price, LineTotal = quantity * product.Price });
 		}
 
 		var order = new Order() { CustomerId = user.CustomerId.Value, Items = items, Status = OrderStatus.Pending, TotalAmount = items.Sum(x => x.LineTotal) };

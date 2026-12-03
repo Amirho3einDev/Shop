@@ -22,6 +22,9 @@ public sealed class GetOrderByIdQueryHandler : IRequestHandler<GetOrderByIdQuery
         var user = await _currentUser.GetCurrentUserAsync();
         var order = await _orders.GetAggregateById(request.OrderId);
 
+        if (order is null)
+            throw new ValidationException("سفارش یافت نشد!");
+
         if ( user.Role != "Admin" && user.CustomerId != order.CustomerId)
         {
             throw new ValidationException("شما فقط قادر به دیدن سفارشات خود می باشید!");
