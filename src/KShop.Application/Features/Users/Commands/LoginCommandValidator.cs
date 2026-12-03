@@ -1,6 +1,5 @@
 ﻿using FluentValidation;
 using KShop.Application.Features.Users.Queries;
-using MediatR; 
 
 namespace KShop.Application.Features.Users.Commands;
 
