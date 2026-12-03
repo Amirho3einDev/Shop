@@ -1,3 +1,4 @@
+using KShop.API.Middlewares;
 using KShop.Application.Core.Extentions;
 using KShop.Infrastructure.Extententions;
 using Microsoft.OpenApi.Models;
@@ -31,7 +32,9 @@ if (app.Environment.IsDevelopment())
 	app.UseSwagger();
 	app.UseSwaggerUI();
 
-} 
+}
+
+app.UseMiddleware<ExceptionHandlerMiddleware>();
 
 app.UseHttpsRedirection();
 
