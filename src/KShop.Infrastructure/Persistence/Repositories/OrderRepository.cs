@@ -10,19 +10,19 @@ public sealed class OrderRepository : IOrderRepository
 {
 	private readonly ShopDbContext _context;
 
-	public OrderRepository(ShopDbContext db)
+	public OrderRepository(ShopDbContext context)
 	{
-		_context = db;
+		_context = context;
 	}
 
 	public Task<Order?> GetByIdAsync(long id, bool asNoTracking = false)
 	{
 		var query = _context.Orders.AsQueryable();
-		if (asNoTracking) 
-			query = query.AsNoTracking(); 
+		if (asNoTracking)
+			query = query.AsNoTracking();
 
 		return query.FirstOrDefaultAsync(o => o.Id == id);
-	} 
+	}
 
 	public async Task AddAsync(Order order)
 	{
@@ -32,5 +32,10 @@ public sealed class OrderRepository : IOrderRepository
 	public async Task BulkInsertAsync(List<Order> orders)
 	{
 		await _context.BulkInsertAsync(orders);
+	}
+
+	public void Remove(Order order)
+	{
+		_context.Orders.Remove(order); 
 	}
 }
