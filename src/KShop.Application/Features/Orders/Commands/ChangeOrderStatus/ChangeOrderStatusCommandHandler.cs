@@ -30,7 +30,7 @@ public sealed class ChangeOrderStatusCommandHandler : IRequestHandler<ChangeOrde
 		}
 
 		order.ChangeStatus(request.Status);
-		await _unitOfWork.SaveChangesAsync(ct);
+		await _unitOfWork.SaveChangesAsync();
 
 	}
 }

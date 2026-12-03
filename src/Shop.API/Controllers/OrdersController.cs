@@ -25,7 +25,28 @@ public class OrdersController : BaseController
 		return Ok(new { id });
 	}
 
+	//[HttpGet("{id:guid}")]
+	//public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
+	//{
+	//	var order = await _sender.Send(new GetOrderByIdQuery(id), cancellationToken);
+	//	return Ok(order);
+	//}
 
+	//[HttpGet]
+	//public async Task<IActionResult> Search(
+	//	[FromQuery] Guid? customerId,
+	//	[FromQuery] OrderStatus? status,
+	//	[FromQuery] DateTime? fromUtc,
+	//	[FromQuery] DateTime? toUtc,
+	//	[FromQuery] int page = 1,
+	//	[FromQuery] int pageSize = 20,
+	//	CancellationToken cancellationToken = default)
+	//{
+	//	var result = await _sender.Send(
+	//		new SearchOrdersQuery(customerId, status, fromUtc, toUtc, page, pageSize),
+	//		cancellationToken);
+	//	return Ok(result);
+	//}
 
 	[HttpPatch("changestatus/{id:guid}")]
 	public async Task<IActionResult> ChangeStatus(long id, [FromBody] ChangeOrderStatusCommand request, CancellationToken cancellationToken)
