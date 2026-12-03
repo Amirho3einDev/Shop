@@ -26,7 +26,9 @@ public sealed class OrderRepository : IOrderRepository
 
 	public Task<Order?> GetAggregateById(long id)
 	{
-		var query = _context.Orders.Include(o => o.Items); 
+		var query = _context.Orders
+			.Include(o => o.Items).ThenInclude(x=>x.Product)
+			.Include(x=>x.Customer); 
 		return query.FirstOrDefaultAsync(o => o.Id == id);
 	}
 
