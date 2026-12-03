@@ -47,7 +47,7 @@ public sealed class CreateOrderCommandHandler : IRequestHandler<CreateOrderComma
 			items.Add(new OrderItem() { Id = product.Id, Quantity = quantity, UnitPrice = product.Price, LineTotal = quantity * product.Price });
 		}
 
-		var order = new Order() { CustomerId = request.CustomerId, Items = items, Status = OrderStatus.Pending, TotalAmount = items.Sum(x => x.LineTotal) };
+		var order = new Order() { CustomerId = user.CustomerId.Value, Items = items, Status = OrderStatus.Pending, TotalAmount = items.Sum(x => x.LineTotal) };
 		await _orders.AddAsync(order);
 		await _unitOfWork.SaveChangesAsync();
 		return order.Id;
