@@ -4,7 +4,7 @@ using KShop.Application.Features.Orders.DTOs;
 using KShop.Domain.Interfaces;
 using MediatR;
 
-namespace KavoshShop.Application.Orders.Queries.GetOrderById;
+namespace KShop.Application.Features.Orders.Queries.GetOrderById;
 
 public sealed class GetOrderByIdQueryHandler : IRequestHandler<GetOrderByIdQuery, OrderDto>
 {

@@ -2,7 +2,10 @@
 using KShop.Application.Features.Orders.Commands.ChangeOrderStatus;
 using KShop.Application.Features.Orders.Commands.CreateOrder;
 using KShop.Application.Features.Orders.Commands.DeleteOrder;
+using KShop.Application.Features.Orders.Commands.GetOrderById;
 using KShop.Application.Features.Orders.DTOs;
+using KShop.Application.Features.Orders.Queries.SearchOrders;
+using KShop.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -31,22 +34,12 @@ public class OrdersController : BaseController
 		var order = await _sender.Send(new GetOrderByIdQuery() { OrderId = id }, cancellationToken);
 		return Ok(order);
 	}
-
-	//[HttpGet]
-	//public async Task<IActionResult> Search(
-	//	[FromQuery] Guid? customerId,
-	//	[FromQuery] OrderStatus? status,
-	//	[FromQuery] DateTime? fromUtc,
-	//	[FromQuery] DateTime? toUtc,
-	//	[FromQuery] int page = 1,
-	//	[FromQuery] int pageSize = 20,
-	//	CancellationToken cancellationToken = default)
-	//{
-	//	var result = await _sender.Send(
-	//		new SearchOrdersQuery(customerId, status, fromUtc, toUtc, page, pageSize),
-	//		cancellationToken);
-	//	return Ok(result);
-	//}
+	[HttpGet]
+	public async Task<IActionResult> Search([FromQuery] long? customerId, [FromQuery] OrderStatus? status, [FromQuery] DateTime? from, [FromQuery] DateTime? to, [FromQuery] int page = 1, [FromQuery] int pageSize = 20)
+	{
+		var result = await _sender.Send(new SearchOrdersQuery() { CustomerId = customerId, Status = status, From = from, To = to, Page = page, PageSize = pageSize });
+		return Ok(result);
+	}
 
 	[HttpPatch("changestatus/{id:long}")]
 	public async Task<IActionResult> ChangeStatus(long id, [FromBody] ChangeOrderStatusCommand request, CancellationToken cancellationToken)

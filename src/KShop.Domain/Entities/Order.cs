@@ -12,6 +12,8 @@ public class Order : BaseEntity
 	public Customer? Customer { get; set; }
 	public List<OrderItem> Items { get; set; } = [];
 
+	public DateTime? CreatedAt { get; set; }
+
 	public void ChangeStatus(OrderStatus targetStatus)
 	{
 		if (Status == targetStatus)
