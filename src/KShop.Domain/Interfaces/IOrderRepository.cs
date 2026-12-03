@@ -1,0 +1,9 @@
+﻿using KShop.Domain.Entities;
+
+namespace KShop.Domain.Interfaces;
+
+public interface IOrderRepository
+{
+	Task<Order?> GetByIdAsync(long id, bool asNoTracking = false); 
+	Task AddAsync(Order order); 
+}

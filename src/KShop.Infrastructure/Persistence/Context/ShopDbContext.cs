@@ -1,10 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
-using KShop.Domain.Entities;
+﻿using KShop.Domain.Entities;
+using KShop.Domain.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace KShop.Infrastructure.Persistence.Context;
 
-public sealed class ShopDbContext : DbContext
+public sealed class ShopDbContext : DbContext, IUnitOfWork
 {
 	#region constructors
 	public ShopDbContext(DbContextOptions<ShopDbContext> options) : base(options)

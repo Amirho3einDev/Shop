@@ -3,6 +3,7 @@ using KShop.Domain.Interfaces;
 using KShop.Infrastructure.Persistence.Context;
 using KShop.Infrastructure.Persistence.Repositories;
 using KShop.Infrastructure.Persistence.Seed;
+using KShop.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
@@ -11,8 +12,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
-using Serilog.Debugging;
-using Serilog.Events;
 using Serilog.Sinks.MSSqlServer;
 using System.Text;
 
@@ -49,9 +48,17 @@ public static class InfrastructureExtensions
 		builder.Host.UseSerilog();
 
 		builder.Services.AddDbContext<ShopDbContext>(opt => opt.UseSqlServer(connectionString));
-
-		builder.Services.AddScoped<IUserRepository, UserRepository>();
+		  
+		builder.Services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<ShopDbContext>());
+		builder.Services.AddScoped<IOrderRepository, OrderRepository>(); 
+		builder.Services.AddScoped<IProductRepository, ProductRepository>();
+		builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+		builder.Services.AddScoped<IUserRepository, UserRepository>(); 
 		builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
+		builder.Services.AddHttpContextAccessor();
+		builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+
+
 
 		builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 	.AddJwtBearer(options =>

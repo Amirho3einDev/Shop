@@ -9,13 +9,13 @@ public class UserRepository : IUserRepository
 {
 	private readonly ShopDbContext _context;
 
-	public UserRepository(ShopDbContext db)
+	public UserRepository(ShopDbContext context)
 	{
-		_context = db;
+		_context = context;
 	}
 
-	Task<User?> IUserRepository.GetUserByUsernameAsync(string username)
+	public async Task<User?> GetUserByUsernameAsync(string username)
 	{
-		return _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.UserName == username.Trim().ToLowerInvariant());
+		return await _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.UserName == username.Trim().ToLowerInvariant());
 	}
 }
