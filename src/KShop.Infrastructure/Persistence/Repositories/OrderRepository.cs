@@ -1,4 +1,5 @@
-﻿using KShop.Domain.Entities;
+﻿using EFCore.BulkExtensions;
+using KShop.Domain.Entities;
 using KShop.Domain.Interfaces;
 using KShop.Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
@@ -26,5 +27,10 @@ public sealed class OrderRepository : IOrderRepository
 	public async Task AddAsync(Order order)
 	{
 		await _context.Orders.AddAsync(order);
-	} 
+	}
+
+	public async Task BulkInsertAsync(List<Order> orders)
+	{
+		await _context.BulkInsertAsync(orders);
+	}
 }

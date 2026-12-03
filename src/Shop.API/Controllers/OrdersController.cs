@@ -17,7 +17,15 @@ public class OrdersController : BaseController
 	public async Task<IActionResult> Create([FromBody] CreateOrderCommand command, CancellationToken cancellationToken)
 	{
 		var id = await _sender.Send(command, cancellationToken);
-		return Ok( new { id });
+		return Ok(new { id });
+	}
+
+	[Authorize(Roles = "Admin")]
+	[HttpPost("bulk")]
+	public async Task<IActionResult> BulkInsert([FromBody] List<BulkOrderRequest> orders)
+	{
+		var ids = await _sender.Send(new BulkInsertOrdersCommand() { Orders = orders });
+		return Ok(new { ids });
 	}
 
 }
