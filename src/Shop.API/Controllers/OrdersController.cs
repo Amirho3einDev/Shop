@@ -1,4 +1,5 @@
 ﻿using KShop.Application.Features.Orders.Commands.BulkInsertOrders;
+using KShop.Application.Features.Orders.Commands.ChangeOrderStatus;
 using KShop.Application.Features.Orders.Commands.CreateOrder;
 using KShop.Application.Features.Orders.Commands.DeleteOrder;
 using KShop.Application.Features.Orders.DTOs;
@@ -24,6 +25,14 @@ public class OrdersController : BaseController
 		return Ok(new { id });
 	}
 
+
+
+	[HttpPatch("changestatus/{id:guid}")]
+	public async Task<IActionResult> ChangeStatus(long id, [FromBody] ChangeOrderStatusCommand request, CancellationToken cancellationToken)
+	{
+		await _sender.Send(request, cancellationToken);
+		return NoContent();
+	}
 
 
 	[Authorize(Roles = "Admin")]

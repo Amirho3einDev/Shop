@@ -24,6 +24,12 @@ public sealed class OrderRepository : IOrderRepository
 		return query.FirstOrDefaultAsync(o => o.Id == id);
 	}
 
+	public Task<Order?> GetAggregateById(long id)
+	{
+		var query = _context.Orders.Include(o => o.Items); 
+		return query.FirstOrDefaultAsync(o => o.Id == id);
+	}
+
 	public async Task AddAsync(Order order)
 	{
 		await _context.Orders.AddAsync(order);
