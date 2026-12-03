@@ -1,6 +1,8 @@
 ﻿using KShop.Domain.Entities;
 using KShop.Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace KShop.Infrastructure.Persistence.Seed;
 
@@ -43,10 +45,17 @@ public static class SeedData
 
 		if (!await db.Users.AnyAsync(cancellationToken))
 		{ 
-			db.Users.Add(new User() { UserName = "Admin", Role = "Administartor", PasswordHash = "" });
-			db.Users.Add(new User() { UserName = "CustomerUser", Role = "Customer", PasswordHash = "", CustomerId = 1 });
+			db.Users.Add(new User() { UserName = "Admin", Role = "Administartor", PasswordHash = EncodeSHA256("1234") });
+			db.Users.Add(new User() { UserName = "CustomerUser", Role = "Customer", PasswordHash = EncodeSHA256("4321"), CustomerId = 1 });
 		}
 
 		await db.SaveChangesAsync(cancellationToken);
+	}
+
+	public static string EncodeSHA256(string input)
+	{
+		var inputBytes = Encoding.UTF8.GetBytes(input);
+		var inputHash = SHA256.HashData(inputBytes);
+		return Convert.ToHexString(inputHash);
 	}
 }
