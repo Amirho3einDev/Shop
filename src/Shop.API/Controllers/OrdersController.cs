@@ -25,12 +25,12 @@ public class OrdersController : BaseController
 		return Ok(new { id });
 	}
 
-	//[HttpGet("{id:guid}")]
-	//public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
-	//{
-	//	var order = await _sender.Send(new GetOrderByIdQuery(id), cancellationToken);
-	//	return Ok(order);
-	//}
+	[HttpGet("{id:long}")]
+	public async Task<IActionResult> GetById(long id, CancellationToken cancellationToken)
+	{
+		var order = await _sender.Send(new GetOrderByIdQuery() { OrderId = id }, cancellationToken);
+		return Ok(order);
+	}
 
 	//[HttpGet]
 	//public async Task<IActionResult> Search(
@@ -48,7 +48,7 @@ public class OrdersController : BaseController
 	//	return Ok(result);
 	//}
 
-	[HttpPatch("changestatus/{id:guid}")]
+	[HttpPatch("changestatus/{id:long}")]
 	public async Task<IActionResult> ChangeStatus(long id, [FromBody] ChangeOrderStatusCommand request, CancellationToken cancellationToken)
 	{
 		await _sender.Send(request, cancellationToken);
@@ -57,7 +57,7 @@ public class OrdersController : BaseController
 
 
 	[Authorize(Roles = "Admin")]
-	[HttpDelete("{id:guid}")]
+	[HttpDelete("{id:long}")]
 	public async Task<IActionResult> Delete(long id, CancellationToken cancellationToken)
 	{
 		await _sender.Send(new DeleteOrderCommand(id), cancellationToken);
