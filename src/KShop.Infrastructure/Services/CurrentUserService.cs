@@ -17,7 +17,7 @@ public sealed class CurrentUserService : ICurrentUserService
 	}
 	 
 
-	public async Task<User?> GetCurrentUser()
+	public async Task<User?> GetCurrentUserAsync()
 	{
 		var principal = _httpContextAccessor.HttpContext?.User;
 		if (principal?.Identity?.IsAuthenticated != true) 

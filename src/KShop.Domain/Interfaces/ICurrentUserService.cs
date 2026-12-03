@@ -4,5 +4,5 @@ namespace KShop.Domain.Interfaces;
 
 public interface ICurrentUserService
 {
-	Task<User?> GetCurrentUser();
+	Task<User?> GetCurrentUserAsync();
 }

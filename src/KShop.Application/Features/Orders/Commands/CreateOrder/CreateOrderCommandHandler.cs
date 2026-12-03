@@ -24,7 +24,7 @@ public sealed class CreateOrderCommandHandler : IRequestHandler<CreateOrderComma
 
 	public async Task<long> Handle(CreateOrderCommand request, CancellationToken cancellationToken)
 	{
-		var user = await _currentUser.GetCurrentUser();
+		var user = await _currentUser.GetCurrentUserAsync();
 		if (user.CustomerId is null)
 			throw new ValidationException("امکان ثبت سفارش برای ادمین وجود ندارد");
 		  
