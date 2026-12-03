@@ -27,10 +27,7 @@ public sealed class CreateOrderCommandHandler : IRequestHandler<CreateOrderComma
 		var user = await _currentUser.GetCurrentUser();
 		if (user.CustomerId is null)
 			throw new ValidationException("امکان ثبت سفارش برای ادمین وجود ندارد");
-
-		if (!await _customers.ExistsAsync(request.CustomerId))
-			throw new ValidationException("مشتری یافت نشد!");
-
+		  
 		var productIds = request.Items.Select(i => i.ProductId).Distinct().ToList();
 		var products = await _products.GetByIdsAsync(productIds);
 
